@@ -113,6 +113,8 @@ export interface DashboardAnalysisResult {
   platformBreakdown: PlatformBreakdown[];
   actionableInsights?: ActionableInsight[];
   summary?: string;
+  brandRank: number;
+  brandMentions: { name: string; mentions: number }[];
 }
 
 export interface Report {

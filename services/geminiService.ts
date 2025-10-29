@@ -66,6 +66,12 @@ const generateDynamicDashboardData = (
     sentimentBreakdown: { positive, neutral, negative },
     summary: `The overall visibility score for "${brandName}" is ${overallScore}, indicating a solid presence within the AI-generated space for the period of ${dateRange}. Sentiment is predominantly positive at ${positive}%, driven by discussions around "${keywords[0]}" and general product quality. Key themes identified include customer service experiences and pricing comparisons against competitors.`,
     actionableInsights: mockActionableInsights.insights,
+    brandRank: 3,
+    brandMentions: [
+      { name: 'Acme Co.', mentions: 120 },
+      { name: 'Innovate Inc.', mentions: 98 },
+      { name: 'BrandCorp', mentions: 75 },
+    ],
     mentions: Array.from({ length: 5 }, (_) => ({
       platform: platforms[random(0, platforms.length - 1)],
       query: `reviews for ${brandName} ${keywords[random(0, keywords.length - 1)] || 'products'}`,

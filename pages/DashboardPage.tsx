@@ -15,6 +15,7 @@ import {
   Legend,
 } from 'recharts';
 import Card from '../components/Card';
+import BrandRankCard from '../components/BrandRankCard';
 import Button from '../components/Button';
 import {
   getDashboardAnalysis,
@@ -709,7 +710,7 @@ const DashboardPage: React.FC<DashboardPageProps> = ({
 
     return (
       <div className="space-y-4 sm:space-y-6 animate-fade-in">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
           <div data-tour="visibility-score" className="col-span-1">
             <VisibilityScoreCard
               score={analysisResult.overallScore}
@@ -719,8 +720,14 @@ const DashboardPage: React.FC<DashboardPageProps> = ({
           <div data-tour="mentions-card" className="col-span-1">
             <TotalMentionsCard mentions={analysisResult.totalMentions} />
           </div>
-          <div data-tour="sentiment-card" className="col-span-1 sm:col-span-2 lg:col-span-1">
+          <div data-tour="sentiment-card" className="col-span-1">
             <SentimentChartCard data={analysisResult.sentimentBreakdown} />
+          </div>
+          <div data-tour="brand-rank-card" className="col-span-1">
+            <BrandRankCard
+              rank={analysisResult.brandRank}
+              mentions={analysisResult.brandMentions}
+            />
           </div>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
